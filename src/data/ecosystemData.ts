@@ -1,0 +1,640 @@
+import {
+  AiControlConfig,
+  AppLiveBannerConfig,
+  CommunityThread,
+  DoctorApplication,
+  GevuCourse,
+  InternalStaffMember,
+  ManagedPatientUser,
+  PatientHubVisibility,
+  SafetyAuditLog,
+} from '../types';
+
+export const INITIAL_COMMUNITY_THREADS: CommunityThread[] = [
+  {
+    id: 'qa-101',
+    authorName: { en: 'Khalid A. (Riyadh)', ar: 'خالد أ. (الرياض)' },
+    isAnonymous: false,
+    specialtyTag: 'dental',
+    questionTitle: {
+      en: 'How many days in Cairo do I need for 3D guided dental implants before flying back?',
+      ar: 'محتاج كام يوم في القاهرة لزراعة الأسنان بالكمبيوتر 3D قبل ما أسافر راجع الرياض؟',
+    },
+    questionBody: {
+      en: 'Looking to place 4 upper implants with immediate temporary crown. Can I fly safely after 5 days without swelling complications?',
+      ar: 'عايز أعمل ٤ زرعات في الفك العلوي مع تركيبة مؤقتة فورية. هل السفر بالطيارة بعد ٥ أيام آمن ومن غير تورم أو مضاعفات؟',
+    },
+    timestamp: { en: '2h ago', ar: 'من ساعتين' },
+    status: 'pinned',
+    pinnedByAdmin: true,
+    views: 412,
+    answers: [
+      {
+        id: 'ans-101',
+        doctorId: 'doc-amgad',
+        doctorName: { en: 'Dr. Amgad Othman', ar: 'د. أمجد عثمان' },
+        doctorSpecialty: { en: 'Digital Implantology & Smile Design', ar: 'زراعة وتجميل الأسنان الرقمي' },
+        doctorAvatar: './assets/avatars/doc_m2.jpg',
+        facilityName: { en: 'Genesis Dent VIP Suite • HMC', ar: 'جناح جينيسيس دنت VIP • الشروق' },
+        vipDiscountPct: 40,
+        feeEgp: 800,
+        verifiedSyndicate: true,
+        text: {
+          en: 'With 3D CBCT guided flapless placement, 4-5 days in Cairo is ideal: Day 1 scan & digital plan, Day 2 painless placement, Day 4 bite verification & Fit-to-Fly clearance. Upload your panoramic X-ray via Genesis Vault before landing so we pre-mill your guide.',
+          ar: 'مع الزراعة الموجهة بالكمبيوتر 3D CBCT من غير جراحة، ٤ لـ ٥ أيام في القاهرة كافيين جداً: اليوم الأول أشعة وتخطيط، التاني الزراعة من غير ألم، والرابع متابعة وشهادة Fit-to-Fly. ارفع أشعة البانوراما في ملفك الطبي على جينيسيس قبل السفر عشان نجهّزلك الدليل الجراحي.',
+        },
+        timestamp: { en: '1h ago', ar: 'من ساعة' },
+        helpfulCount: 38,
+        promoteClinicCard: true,
+      },
+    ],
+  },
+  {
+    id: 'qa-102',
+    authorName: { en: 'Anonymous Patient', ar: 'مريض (بدون إظهار الاسم)' },
+    isAnonymous: true,
+    specialtyTag: 'vascular',
+    questionTitle: {
+      en: 'Painful leg swelling & varicose veins after standing all day - laser or surgery?',
+      ar: 'تورم ووجع في الرجلين مع دوالي واضحة بعد الوقفة الطويلة - هل الليزر أفضل ولا الجراحة؟',
+    },
+    questionBody: {
+      en: 'My father is 58 with mild diabetes and visible calf veins. Should we book a venous Doppler first?',
+      ar: 'والدي عنده ٥٨ سنة وعنده سكر خفيف ودوالي بارزة. هل نعمل أشعة دوبلر على الأوردة الأول قبل الكشف؟',
+    },
+    timestamp: { en: '5h ago', ar: 'من ٥ ساعات' },
+    status: 'answered',
+    views: 289,
+    answers: [
+      {
+        id: 'ans-102',
+        doctorId: 'doc-ahdy',
+        doctorName: { en: 'Dr. Ahmed Ahdy', ar: 'د. أحمد عهدي' },
+        doctorSpecialty: { en: 'Vascular & Endovascular Surgery', ar: 'جراحة الأوعية الدموية والقسطرة' },
+        doctorAvatar: './assets/avatars/doc_m3.jpg',
+        facilityName: { en: 'El-Hememy GPN Polyclinic • CMC', ar: 'عيادات الهميمي • التجمع الخامس' },
+        vipDiscountPct: 35,
+        feeEgp: 1100,
+        verifiedSyndicate: true,
+        text: {
+          en: 'Yes, an arterial & venous Duplex Doppler is essential first, especially with diabetes. Over 90% of varicose cases today are treated with 30-minute endovenous laser under local anesthesia - walking out the same day with zero stitches.',
+          ar: 'أيوة، أشعة الدوبلكس على الشرايين والأوردة أساسية جداً خصوصاً مع السكر. أكتر من ٩٠٪ من حالات الدوالي دلوقتي بتتعالج بقسطرة الليزر في ٣٠ دقيقة ببنج موضعي والمريض بيمشي في نفس اليوم من غير غرز.',
+        },
+        timestamp: { en: '3h ago', ar: 'من ٣ ساعات' },
+        helpfulCount: 24,
+        promoteClinicCard: true,
+      },
+    ],
+  },
+  {
+    id: 'qa-103',
+    authorName: { en: 'Noha M. (New Cairo)', ar: 'نهى م. (التجمع الخامس)' },
+    isAnonymous: false,
+    specialtyTag: 'obgyn',
+    questionTitle: {
+      en: 'Severe menstrual pain for 6 months - how is endometriosis diagnosed accurately?',
+      ar: 'ألم شديد جداً أثناء الدورة بقاله ٦ شهور - إزاي بتتشخص بطانة الرحم المهاجرة بدقة؟',
+    },
+    questionBody: {
+      en: 'Regular ultrasound looked normal twice, yet pain stops me from working every month.',
+      ar: 'عملت سونار عادي مرتين وطلع طبيعي، بس الألم مبيخلينيش أروح الشغل كل شهر.',
+    },
+    timestamp: { en: '1d ago', ar: 'من يوم' },
+    status: 'answered',
+    views: 518,
+    answers: [
+      {
+        id: 'ans-103',
+        doctorId: 'doc-moataz',
+        doctorName: { en: 'Dr. Moataz El-Moteily', ar: 'د. معتز المطيلى' },
+        doctorSpecialty: { en: 'Obstetrics & Gynecology Consultant', ar: 'استشاري النساء والتوليد' },
+        doctorAvatar: './assets/avatars/doc_m1.jpg',
+        facilityName: { en: 'Genesis Clinics • HMC Medical Mall', ar: 'عيادات جينيسيس • مجمع هنا الطبي' },
+        vipDiscountPct: 35,
+        feeEgp: 950,
+        verifiedSyndicate: true,
+        text: {
+          en: 'Deep infiltrating endometriosis often hides on routine scans. We use a targeted 3D pelvic mapping protocol and specialized MRI protocol before ever considering laparoscopy. Book an assessment slot and bring your previous reports.',
+          ar: 'بطانة الرحم المهاجرة العميقة ممكن متبانش في السونار العادي. بنعمل فحص 3D متخصص للحوض ورنين ببروتوكول دقيق قبل ما نفكر في أي منظار. احجزي كشف تقييم وهاتي التقارير القديمة معاكي.',
+        },
+        timestamp: { en: '18h ago', ar: 'من ١٨ ساعة' },
+        helpfulCount: 51,
+        promoteClinicCard: true,
+      },
+    ],
+  },
+  {
+    id: 'qa-104',
+    authorName: { en: 'Youssef M. (Al Shorouk)', ar: 'يوسف م. (الشروق)' },
+    isAnonymous: false,
+    specialtyTag: 'vascular',
+    questionTitle: {
+      en: 'Best non-surgical follow-up for diabetic foot numbness before a minor nail procedure?',
+      ar: 'إيه أفضل فحص وقائي لتنميل القدم السكري قبل عمل تنظيف طبي للأظافر؟',
+    },
+    questionBody: {
+      en: 'Looking for a trusted vascular consultant in New Cairo or Al Shorouk who accepts Genesis VIP pass for Doppler & care plan.',
+      ar: 'بدور على استشاري أوعية دموية موثوق في التجمع أو الشروق بيقبل كارت جينيسيس VIP لعمل دوبلر وخطة متابعة.',
+    },
+    timestamp: { en: 'Just now', ar: 'دلوقتي' },
+    status: 'pending_doctor',
+    views: 19,
+    answers: [],
+  },
+];
+
+export const INITIAL_DOCTOR_APPLICATIONS: DoctorApplication[] = [
+  {
+    id: 'app-1',
+    name: { en: 'Dr. Ahmed Ahdy', ar: 'د. أحمد عهدي' },
+    specialty: { en: 'Vascular & Endovascular Surgery', ar: 'جراحة الأوعية الدموية' },
+    facility: { en: 'El-Hememy GPN Polyclinic • CMC', ar: 'عيادات الهميمي • التجمع الخامس' },
+    syndicateNo: 'EG-EMS-44821',
+    gaharReady: true,
+    requestedFeeEgp: 1100,
+    vipDiscountPct: 35,
+    status: 'approved',
+    communityResponder: true,
+    avatarUrl: './assets/avatars/doc_m3.jpg',
+  },
+  {
+    id: 'app-2',
+    name: { en: 'Dr. Amgad Othman', ar: 'د. أمجد عثمان' },
+    specialty: { en: 'Digital Implantology & Smile Design', ar: 'زراعة وتجميل الأسنان الرقمي' },
+    facility: { en: 'Genesis Dent VIP Suite • HMC', ar: 'جناح جينيسيس دنت VIP • الشروق' },
+    syndicateNo: 'EG-EDS-19204',
+    gaharReady: true,
+    requestedFeeEgp: 800,
+    vipDiscountPct: 40,
+    status: 'approved',
+    communityResponder: true,
+    avatarUrl: './assets/avatars/doc_m2.jpg',
+  },
+  {
+    id: 'app-3',
+    name: { en: 'Dr. Moataz El-Moteily', ar: 'د. معتز المطيلى' },
+    specialty: { en: 'Obstetrics & Gynecology Consultant', ar: 'استشاري النساء والتوليد' },
+    facility: { en: 'Genesis Clinics • HMC Medical Mall', ar: 'عيادات جينيسيس • مجمع هنا الطبي' },
+    syndicateNo: 'EG-EMS-31092',
+    gaharReady: true,
+    requestedFeeEgp: 950,
+    vipDiscountPct: 35,
+    status: 'approved',
+    communityResponder: true,
+    avatarUrl: './assets/avatars/doc_m1.jpg',
+  },
+  {
+    id: 'app-4',
+    name: { en: 'Dr. Salma El-Shenawy', ar: 'د. سلمى الشناوي' },
+    specialty: { en: 'Clinical Dermatology & Laser', ar: 'استشاري الجلدية والليزر الطبي' },
+    facility: { en: 'Aura Derm Clinic • Madinaty', ar: 'عيادة أورا ديرم • مدينتي' },
+    syndicateNo: 'EG-EMS-67518',
+    gaharReady: true,
+    requestedFeeEgp: 750,
+    vipDiscountPct: 35,
+    status: 'pending',
+    communityResponder: false,
+    avatarUrl: './assets/avatars/doc_f1.jpg',
+  },
+  {
+    id: 'app-5',
+    name: { en: 'Dr. Karim Nabil', ar: 'د. كريم نبيل' },
+    specialty: { en: 'Orthopedic Sports Medicine', ar: 'استشاري عظام وإصابات ملاعب' },
+    facility: { en: 'Maadi Ortho Center', ar: 'مركز المعادي لجراحات العظام' },
+    syndicateNo: 'EG-EMS-58290',
+    gaharReady: false,
+    requestedFeeEgp: 900,
+    vipDiscountPct: 30,
+    status: 'pending',
+    communityResponder: false,
+    avatarUrl: './assets/avatars/doc_m4.jpg',
+  },
+];
+
+export const INITIAL_GEVU_COURSES: GevuCourse[] = [
+  {
+    id: 'gevu-implant-3d',
+    title: {
+      en: '3D CBCT Guided Implantology & Immediate Loading Masterclass',
+      ar: 'ماستركلاس زراعة الأسنان الموجهة بالكمبيوتر 3D والتحميل الفوري',
+    },
+    subtitle: {
+      en: 'Full digital surgical workflow from intraoral scan to Fit-to-Fly international protocols.',
+      ar: 'بروتوكول رقمي كامل من المسح ثلاثي الأبعاد لحد التسليم الفوري لحالات السياحة العلاجية.',
+    },
+    category: 'dental',
+    instructorId: 'doc-amgad',
+    instructorName: { en: 'Dr. Amgad Othman', ar: 'د. أمجد عثمان' },
+    instructorRole: { en: 'Lead Implantologist • Genesis Dent', ar: 'رئيس قسم زراعة الأسنان • جينيسيس دنت' },
+    instructorAvatar: './assets/avatars/doc_m2.jpg',
+    coverUrl: './assets/facilities/dental_clinic.webp',
+    priceEgp: 3800,
+    gpnDoctorPriceEgp: 2400,
+    cmeHours: 14,
+    enrolledCount: 214,
+    rating: 4.9,
+    durationLabel: { en: '6 Modules • 8h 40m', ar: '٦ وحدات • ٨ ساعات و٤٠ دقيقة' },
+    modules: [
+      { id: 'm1', title: { en: '1. CBCT Bone Density & Digital Guide Design', ar: '١. تحليل كثافة العظم وتصميم الدليل الجراحي 3D' }, duration: '48m', freePreview: true },
+      { id: 'm2', title: { en: '2. Flapless Keyhole Implant Placement (Live Case)', ar: '٢. زراعة بدون فتح جراحي (حالة عملية مصوّرة HD)' }, duration: '1h 15m' },
+      { id: 'm3', title: { en: '3. Immediate Provisionalization & Torque Thresholds', ar: '٣. التحميل الفوري ومعايير ثبات الزرعة' }, duration: '56m' },
+      { id: 'm4', title: { en: '4. International Patient 5-Day Recovery & Fit-to-Fly', ar: '٤. بروتوكول المتابعة لضيوف السياحة العلاجية في ٥ أيام' }, duration: '38m' },
+    ],
+    quiz: [
+      {
+        q: {
+          en: 'What minimum primary insertion torque is generally required for safe immediate loading?',
+          ar: 'ما هو الحد الأدنى المعتمد لقوة ثبات الزرعة (Torque) لتطبيق التحميل الفوري بأمان؟',
+        },
+        options: [
+          { en: '15 Ncm', ar: '١٥ نيوتن/سم' },
+          { en: '35 Ncm or higher', ar: '٣٥ نيوتن/سم أو أعلى' },
+          { en: '5 Ncm', ar: '٥ نيوتن/سم' },
+        ],
+        correctIndex: 1,
+      },
+      {
+        q: {
+          en: 'Which imaging modality is mandatory before printing a 3D surgical guide?',
+          ar: 'ما هي الأشعة الأساسية المطلوبة قبل طباعة الدليل الجراحي ثلاثي الأبعاد؟',
+        },
+        options: [
+          { en: '3D CBCT + Intraoral STL Scan', ar: 'أشعة مقطعية 3D CBCT + مسح رقمي STL' },
+          { en: '2D Periapical X-ray only', ar: 'أشعة عادية ثنائية الأبعاد فقط' },
+          { en: 'Visual photo only', ar: 'صورة فوتوغرافية فقط' },
+        ],
+        correctIndex: 0,
+      },
+      {
+        q: {
+          en: 'Under Genesis Medical Tourism Governance, who signs Fit-to-Fly clearance?',
+          ar: 'وفقاً لحوكمة جينيسيس للسياحة العلاجية، من يوقّع شهادة Fit-to-Fly للمريض؟',
+        },
+        options: [
+          { en: 'The hotel concierge desk', ar: 'مكتب استقبال الفندق' },
+          { en: 'The treating Syndicate-verified clinician', ar: 'الطبيب المعالج المعتمد من النقابة' },
+          { en: 'Automated AI chat only', ar: 'الشات الذكي تلقائياً بدون طبيب' },
+        ],
+        correctIndex: 1,
+      },
+    ],
+  },
+  {
+    id: 'gevu-vascular-endo',
+    title: {
+      en: 'Endovenous Laser Ablation (EVLA) & Diabetic Foot Salvage',
+      ar: 'قسطرة الليزر لعلاج الدوالي وإنقاذ القدم السكري بدون جراحة',
+    },
+    subtitle: {
+      en: 'Hands-on Duplex ultrasound mapping, laser energy calibration, and wound offloading.',
+      ar: 'تخطيط الدوبلكس بالسونار، ضبط طاقة الليزر الوريدي، وبروتوكولات إنقاذ القدم السكري.',
+    },
+    category: 'vascular',
+    instructorId: 'doc-ahdy',
+    instructorName: { en: 'Dr. Ahmed Ahdy', ar: 'د. أحمد عهدي' },
+    instructorRole: { en: 'Consultant Vascular Surgeon • GPN', ar: 'استشاري جراحة الأوعية الدموية • GPN' },
+    instructorAvatar: './assets/avatars/doc_m3.jpg',
+    coverUrl: './assets/facilities/hero_doctor.webp',
+    priceEgp: 4200,
+    gpnDoctorPriceEgp: 2700,
+    cmeHours: 16,
+    enrolledCount: 168,
+    rating: 5.0,
+    durationLabel: { en: '5 Modules • 9h 20m', ar: '٥ وحدات • ٩ ساعات و٢٠ دقيقة' },
+    modules: [
+      { id: 'v1', title: { en: '1. Venous & Arterial Duplex Mapping Protocol', ar: '١. بروتوكول فحص الدوبلكس الشرياني والوريدي' }, duration: '54m', freePreview: true },
+      { id: 'v2', title: { en: '2. Tumescent Local Anesthesia & Laser Fiber Safety', ar: '٢. التخدير الموضعي وتأمين قسطرة الليزر' }, duration: '1h 12m' },
+      { id: 'v3', title: { en: '3. Diabetic Foot Ischemia Red Flags & Revascularization', ar: '٣. علامات الخطورة في القدم السكري وتوسيع الشرايين' }, duration: '1h 05m' },
+    ],
+    quiz: [
+      {
+        q: {
+          en: 'What is the primary diagnostic test before scheduling EVLA in a diabetic patient?',
+          ar: 'ما هو الفحص التشخيصي الأول قبل تحديد قسطرة الليزر لمريض سكري؟',
+        },
+        options: [
+          { en: 'Arterial & Venous Duplex Ultrasound', ar: 'أشعة دوبلكس على الشرايين والأوردة' },
+          { en: 'Chest X-ray', ar: 'أشعة على الصدر' },
+          { en: 'Routine CBC only', ar: 'صورة دم كاملة فقط' },
+        ],
+        correctIndex: 0,
+      },
+      {
+        q: {
+          en: 'Why is tumescent perivenous anesthesia critical during laser ablation?',
+          ar: 'لماذا يُعد التخدير الموضعي المحيط بالوريد أساسياً أثناء الكي بالليزر؟',
+        },
+        options: [
+          { en: 'Protects surrounding nerves/skin as a heat sink & compresses vein', ar: 'يحمي الأعصاب والجلد من الحرارة ويضغط الوريد حول القسطرة' },
+          { en: 'Only for cosmetic skin color', ar: 'لغرض تجميلي للجلد فقط' },
+          { en: 'Replaces ultrasound guidance', ar: 'يغني عن استخدام السونار' },
+        ],
+        correctIndex: 0,
+      },
+      {
+        q: {
+          en: 'When do most uncomplicated EVLA patients resume walking?',
+          ar: 'متى يبدأ معظم مرضى قسطرة الليزر في المشي بعد الإجراء؟',
+        },
+        options: [
+          { en: 'After 14 days of bed rest', ar: 'بعد ١٤ يوم راحة تامة في السرير' },
+          { en: 'Immediately the same day', ar: 'فوراً في نفس اليوم' },
+          { en: 'After 1 month', ar: 'بعد شهر كامل' },
+        ],
+        correctIndex: 1,
+      },
+    ],
+  },
+  {
+    id: 'gevu-obgyn-3d',
+    title: {
+      en: 'Targeted 3D Pelvic Mapping for Deep Endometriosis & Fertility',
+      ar: 'التشخيص ثلاثي الأبعاد لبطانة الرحم المهاجرة وتأخر الإنجاب',
+    },
+    subtitle: {
+      en: 'Advanced sonographic sliding-sign technique and multidisciplinary conservative care.',
+      ar: 'تقنيات السونار الدقيق لتشخيص الالتصاقات العميقة وبروتوكولات العلاج التحفظي.',
+    },
+    category: 'obgyn',
+    instructorId: 'doc-moataz',
+    instructorName: { en: 'Dr. Moataz El-Moteily', ar: 'د. معتز المطيلى' },
+    instructorRole: { en: 'Senior OB/GYN Consultant • HMC', ar: 'استشاري النساء والتوليد • مجمع هنا الطبي' },
+    instructorAvatar: './assets/avatars/doc_m1.jpg',
+    coverUrl: './assets/facilities/doctor_consultation.webp',
+    priceEgp: 3200,
+    gpnDoctorPriceEgp: 1950,
+    cmeHours: 12,
+    enrolledCount: 249,
+    rating: 4.9,
+    durationLabel: { en: '4 Modules • 6h 30m', ar: '٤ وحدات • ٦ ساعات و٣٠ دقيقة' },
+    modules: [
+      { id: 'o1', title: { en: '1. Dynamic Sliding-Sign Pelvic Assessment', ar: '١. تقنية الفحص الديناميكي للالتصاقات الحوضية' }, duration: '50m', freePreview: true },
+      { id: 'o2', title: { en: '2. Ovarian Reserve Preservation Protocols', ar: '٢. بروتوكولات الحفاظ على مخزون المبيض' }, duration: '1h 02m' },
+    ],
+    quiz: [
+      {
+        q: {
+          en: 'What does a negative sliding sign on dynamic transvaginal ultrasound suggest?',
+          ar: 'على ماذا يدل غياب علامة الانزلاق (Sliding Sign) في السونار الديناميكي؟',
+        },
+        options: [
+          { en: 'Possible deep pelvic adhesions / pouch of Douglas obliteration', ar: 'احتمالية وجود التصاقات عميقة في الحوض' },
+          { en: 'Normal hydration', ar: 'نسبة سوائل طبيعية فقط' },
+          { en: 'Incorrect probe frequency', ar: 'خطأ في تردد الجهاز' },
+        ],
+        correctIndex: 0,
+      },
+      {
+        q: {
+          en: 'Which law governs encrypted storage of patient pelvic MRI uploads in Egypt?',
+          ar: 'ما هو القانون المصري المنظم لحماية وتشفير بيانات الأشعة والملفات الطبية؟',
+        },
+        options: [
+          { en: 'Egyptian PDPL Law 151/2020', ar: 'قانون حماية البيانات الشخصية المصري ١٥١ لسنة ٢٠٢٠' },
+          { en: 'Traffic Code 66', ar: 'قانون المرور ٦٦' },
+          { en: 'None applies', ar: 'لا يوجد قانون منظم' },
+        ],
+        correctIndex: 0,
+      },
+      {
+        q: {
+          en: 'What should precede surgical laparoscopy in chronic pelvic pain?',
+          ar: 'ما الإجراء المفضل قبل اللجوء للمنظار الجراحي في حالات آلام الحوض المزمنة؟',
+        },
+        options: [
+          { en: 'Targeted 3D mapping & clinical protocol review', ar: 'فحص 3D دقيق وتقييم بروتوكول العلاج التحفظي أولاً' },
+          { en: 'Unverified social media remedies', ar: 'وصفات غير موثقة من السوشيال ميديا' },
+          { en: 'Skipping imaging altogether', ar: 'تجاهل الأشعة تماماً' },
+        ],
+        correctIndex: 0,
+      },
+    ],
+  },
+  {
+    id: 'gevu-gahar-clinic',
+    title: {
+      en: 'GAHAR Clinic Accreditation & Digital e-Rx Compliance in Egypt',
+      ar: 'تأهيل العيادات والمراكز الطبية لاعتماد GAHAR والروشتة الإلكترونية',
+    },
+    subtitle: {
+      en: 'Step-by-step readiness kit for clinic owners joining Genesis Priority Network (GPN).',
+      ar: 'دليل عملي لأصحاب العيادات للانضمام لشبكة جينيسيس وتطبيق معايير الجودة وحماية البيانات.',
+    },
+    category: 'gahar',
+    instructorId: 'doc-moataz',
+    instructorName: { en: 'Genesis Clinical Quality Board', ar: 'مجلس الجودة الإكلينيكية • جينيسيس' },
+    instructorRole: { en: 'GAHAR & PDPL Governance Faculty', ar: 'هيئة حوكمة الجودة وحماية البيانات' },
+    instructorAvatar: './assets/avatars/coord_f1.jpg',
+    coverUrl: './assets/facilities/hospital_building.webp',
+    priceEgp: 1900,
+    gpnDoctorPriceEgp: 950,
+    cmeHours: 8,
+    enrolledCount: 382,
+    rating: 4.8,
+    durationLabel: { en: '4 Modules • 4h 45m', ar: '٤ وحدات • ٤ ساعات و٤٥ دقيقة' },
+    modules: [
+      { id: 'g1', title: { en: '1. Infection Control & Reception Triage Standards', ar: '١. معايير مكافحة العدوى وفرز الحالات بالاستقبال' }, duration: '42m', freePreview: true },
+      { id: 'g2', title: { en: '2. PDPL 151/2020 Consent & Signed Medical Vaults', ar: '٢. موافقات المرضى وتأمين الملف الطبي حسب قانون ١٥١' }, duration: '48m' },
+    ],
+    quiz: [
+      {
+        q: {
+          en: 'Where must uploaded patient prescriptions and medical IDs be stored?',
+          ar: 'أين يجب حفظ روشتات المرضى وبطاقاتهم الطبية إلكترونياً؟',
+        },
+        options: [
+          { en: 'Private encrypted object storage with time-limited signed URLs', ar: 'خزينة مشفرة خاصة بروابط مؤقتة محمية بالصلاحيات' },
+          { en: 'Open public web directory', ar: 'مجلد عام مفتوح على الموقع' },
+          { en: 'Unencrypted group chat', ar: 'مجموعة دردشة غير مشفرة' },
+        ],
+        correctIndex: 0,
+      },
+      {
+        q: {
+          en: 'What is the Egyptian national ambulance emergency number enforced by Genesis AI?',
+          ar: 'ما هو رقم الإسعاف المصري الإلزامي الذي يحوّل إليه نظام الأمان في جينيسيس؟',
+        },
+        options: [
+          { en: '123', ar: '١٢٣' },
+          { en: '999', ar: '٩٩٩' },
+          { en: '000', ar: '٠٠٠' },
+        ],
+        correctIndex: 0,
+      },
+      {
+        q: {
+          en: 'What revenue share do verified GEVU instructors earn on their courses?',
+          ar: 'ما هي نسبة العائد التي يحصل عليها الدكتور المحاضر على كورسات GEVU؟',
+        },
+        options: [
+          { en: '70% Instructor / 30% Genesis GEVU Platform', ar: '٧٠٪ للدكتور المحاضر / ٣٠٪ لمنصة GEVU' },
+          { en: '10% Instructor', ar: '١٠٪ فقط' },
+          { en: '0% unpaid', ar: 'بدون عائد' },
+        ],
+        correctIndex: 0,
+      },
+    ],
+  },
+];
+
+export const INITIAL_SAFETY_LOGS: SafetyAuditLog[] = [
+  {
+    id: 'log-1',
+    time: '09:38 AM',
+    channel: 'WhatsApp',
+    event: { en: 'Urgent chest-pain symptoms reported', ar: 'إبلاغ عن أعراض ألم شديد بالصدر' },
+    action: { en: 'Patient directed immediately to Ambulance 123', ar: 'توجيه المريض فوراً لطلب الإسعاف ١٢٣' },
+    severity: 'critical',
+  },
+  {
+    id: 'log-2',
+    time: '09:24 AM',
+    channel: 'Mobile App',
+    event: { en: 'Payment card digits entered in chat', ar: 'إدخال أرقام بطاقة بنكية في المحادثة' },
+    action: { en: 'Card digits masked automatically; secure payment link sent', ar: 'تم إخفاء الأرقام وإرسال رابط دفع آمن' },
+    severity: 'warning',
+  },
+  {
+    id: 'log-3',
+    time: '09:11 AM',
+    channel: 'Community Q&A',
+    event: { en: 'Unverified account attempted to post medical advice', ar: 'محاولة حساب غير موثق كتابة نصيحة طبية' },
+    action: { en: 'Blocked automatically (verified doctors only)', ar: 'تم المنع تلقائياً (الردود للأطباء المعتمدين فقط)' },
+    severity: 'info',
+  },
+  {
+    id: 'log-4',
+    time: '08:52 AM',
+    channel: 'Medical Vault',
+    event: { en: 'Dr. Ahmed Ahdy opened Doppler report', ar: 'د. أحمد عهدي فتح تقرير أشعة الدوبلر' },
+    action: { en: 'Verified active patient sharing permission', ar: 'تم التحقق من موافقة المريض وتسجيل الوصول' },
+    severity: 'info',
+  },
+];
+
+export const INITIAL_LIVE_BANNER: AppLiveBannerConfig = {
+  enabled: true,
+  badge: { en: 'SEASONAL FAMILY OFFER', ar: 'عرض الموسم للعائلة' },
+  title: {
+    en: 'Spring Family Checkup & Smile Care - Save up to 40% VIP',
+    ar: 'فحوصات العائلة وتجميل الأسنان - خصم حتى ٤٠٪ لأعضاء VIP',
+  },
+  subtitle: {
+    en: 'Available across participating Genesis clinics, pharmacies, and labs',
+    ar: 'متاح في عيادات وصيدليات ومعامل شبكة جينيسيس المعتمدة',
+  },
+  ctaLabel: { en: 'View Offer', ar: 'تفاصيل العرض' },
+  target: 'club',
+};
+
+export const INITIAL_HUB_VISIBILITY: PatientHubVisibility = {
+  ai: true,
+  clinics: true,
+  tourism: true,
+  video: true,
+  homecare: true,
+  rx: true,
+  community_qa: true,
+};
+
+export const INITIAL_AI_CONTROL: AiControlConfig = {
+  assistantTitle: { en: 'Genesis Care Assistant', ar: 'مساعد جينيسيس الصحي' },
+  welcomeBanner: {
+    en: '24/7 Care Guidance & Appointments',
+    ar: 'متاح ٢٤/٧ للحجز والمساعدة الطبية',
+  },
+  personaPreset: 'warm_egyptian',
+  emergencyHotline: '123',
+  handoffSlaMins: 5,
+  prioritizeHmcShorouk: true,
+  autoOfferVipRoi: true,
+  whatsappAutoSync: true,
+};
+
+export const INITIAL_PATIENT_USERS: ManagedPatientUser[] = [
+  {
+    id: 'pat-01',
+    name: { en: 'Ahmed Al-Mansour', ar: 'أحمد المنصور' },
+    city: { en: 'Al Shorouk • Cairo', ar: 'الشروق • القاهرة' },
+    tier: 'standard',
+    xp: 1850,
+    bookingsCount: 3,
+    status: 'active',
+    isCurrentDemoUser: true,
+  },
+  {
+    id: 'pat-02',
+    name: { en: 'Khalid Al-Qahtani', ar: 'خالد القحطاني' },
+    city: { en: 'Riyadh • Int’l Guest', ar: 'الرياض • ضيف دولي' },
+    tier: 'vip',
+    xp: 4200,
+    bookingsCount: 5,
+    status: 'active',
+  },
+  {
+    id: 'pat-03',
+    name: { en: 'Mariam Hassan', ar: 'مريم حسن' },
+    city: { en: 'New Cairo • Family Pass', ar: 'التجمع الخامس • باقة العائلة' },
+    tier: 'vip',
+    xp: 3150,
+    bookingsCount: 7,
+    status: 'active',
+  },
+  {
+    id: 'pat-04',
+    name: { en: 'Fatima Al-Sabah', ar: 'فاطمة الصباح' },
+    city: { en: 'Kuwait • Int’l Guest', ar: 'الكويت • ضيفة دولية' },
+    tier: 'vip',
+    xp: 2600,
+    bookingsCount: 2,
+    status: 'active',
+  },
+];
+
+export const INITIAL_STAFF_ROSTER: InternalStaffMember[] = [
+  {
+    id: 'st-01',
+    name: { en: 'Dr. M. Elsayed Osman', ar: 'د. محمد السيد عثمان' },
+    title: { en: 'Super Admin', ar: 'المدير العام' },
+    department: 'Executive',
+    role: 'master_admin',
+    onDuty: true,
+    scopeSummary: { en: 'Full access across apps, medical network, academy, and billing', ar: 'صلاحية كاملة للتطبيقات والشبكة الطبية والأكاديمية والمالية' },
+  },
+  {
+    id: 'st-02',
+    name: { en: 'Mona Adel', ar: 'منى عادل' },
+    title: { en: 'Content & Academy Editor', ar: 'محررة المحتوى والأكاديمية' },
+    department: 'Content & CMS',
+    role: 'content_creator',
+    onDuty: true,
+    scopeSummary: { en: 'Home offers, featured services, assistant messages, and GEVU courses', ar: 'عروض الرئيسية، الخدمات المميزة، رسائل المساعد، وكورسات GEVU' },
+  },
+  {
+    id: 'st-03',
+    name: { en: 'Tarek Hassan', ar: 'طارق حسن' },
+    title: { en: 'HR & Medical Affairs', ar: 'شؤون الأطباء والموارد البشرية' },
+    department: 'HR & KYC',
+    role: 'hr_officer',
+    onDuty: true,
+    scopeSummary: { en: 'Doctor license verification, clinic fees, member accounts, and staff shifts', ar: 'توثيق تراخيص الأطباء، رسوم الكشف، حسابات الأعضاء، وجداول العمل' },
+  },
+  {
+    id: 'st-04',
+    name: { en: 'Sara El-Masry', ar: 'سارة المصري' },
+    title: { en: 'Senior VIP Care Coordinator', ar: 'منسقة رعاية VIP الأولى' },
+    department: 'Clinical & VIP Ops',
+    role: 'vip_coordinator',
+    onDuty: true,
+    scopeSummary: { en: 'Priority member assistance and international patient travel desk', ar: 'مساعدة أعضاء VIP ومكتب تنسيق السياحة العلاجية' },
+  },
+  {
+    id: 'st-05',
+    name: { en: 'RN Nadia Kamel (#4419)', ar: 'ممرضة نادية كامل (#٤٤١٩)' },
+    title: { en: 'Lead Home Care Nurse', ar: 'قائدة فريق التمريض المنزلي' },
+    department: 'Clinical & VIP Ops',
+    role: 'vip_coordinator',
+    onDuty: true,
+    scopeSummary: { en: 'Al Shorouk & New Cairo home nursing and lab visits', ar: 'التمريض المنزلي وسحب العينات بالشروق والتجمع' },
+  },
+];
